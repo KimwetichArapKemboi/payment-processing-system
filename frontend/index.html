@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment System Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Payment Dashboard</h1>
+        <p>Manage and monitor payment transactions</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Create Payment</h2>
+
+            <form id="payment-form">
+                <label for="payment-id">Payment ID</label>
+                <input type="text" id="payment-id" required>
+
+                <label for="user-id">User ID</label>
+                <input type="number" id="user-id" min="1" required>
+
+                <label for="amount">Amount (KSh)</label>
+                <input type="number" id="amount" min="1" required>
+
+                <button type="submit">Create Payment</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Find Payment</h2>
+
+            <form id="lookup-form">
+                <label for="lookup-id">Payment ID</label>
+                <input type="text" id="lookup-id" required>
+
+                <button type="submit">Find Payment</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Payment Details</h2>
+            <div id="payment-result">
+    <p>No payment selected.</p>
+</div>
+
+<div id="payment-actions">
+    <button id="success-button" type="button">
+        Mark as SUCCESS
+    </button>
+
+    <button id="failure-button" type="button">
+        Mark as FAILED
+    </button>
+</div>
+        </section>
+
+
+<section id="history-section">
+    <div id="statistics">
+    <div class="stat-card" data-filter="ALL">
+    <h3>Total Transactions</h3>
+        <p id="total-transactions">0</p>
+    </div>
+
+    <div class="stat-card" data-filter="SUCCESS">
+        <h3>Successful</h3>
+        <p id="successful-transactions">0</p>
+    </div>
+
+    <div class="stat-card" data-filter="PROCESSING">
+    <h3>Pending</h3>
+        <p id="pending-transactions">0</p>
+    </div>
+
+    <div class="stat-card" data-filter="FAILED">
+    <h3>Failed</h3>
+        <p id="failed-transactions">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Successful Value</h3>
+        <p id="successful-value">KSh 0</p>
+    </div>
+</div>
+    <h2>Transaction History</h2>
+    <div class="search-container">
+    <input
+        type="text"
+        id="transaction-search"
+        placeholder="Search by Payment ID..."
+    >
+</div>
+
+    <button id="refresh-history" type="button">
+        Refresh Transactions
+    </button>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>User ID</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="transaction-list">
+                <tr>
+                    <td colspan="4">Loading transactions...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+        <section>
+            <h2>API Response</h2>
+            <pre id="api-message">Waiting for your first request...</pre>
+        </section>
+    </main>
+    <script src="app.js"></script>
+
+</body>
+</html>
