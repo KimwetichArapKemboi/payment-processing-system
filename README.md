@@ -123,6 +123,16 @@ This is an educational payment processing simulation.
 - SQLite is currently used for persistence.
 - Production deployment requires additional security, database durability, configuration, and operational hardening.
 
+## Screenshots
+
+### Payment Dashboard
+![Payment Dashboard](screenshots/dashboard-overview.webp)
+
+### Transaction History
+![Transaction History](screenshots/transaction-history.webp)
+
+*Screenshots show the local demonstration interface using sample payment records.*
+
 ## Learning Objectives
 
 This project explores practical backend engineering concepts:
